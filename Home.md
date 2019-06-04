@@ -25,6 +25,6 @@
 
 [[Integrations|Integrations]]
 
-* [[Jira|Security-Integrations.-Jira]]
+* [[Jira|Integrations.-Jira]]
 * [[Jenkins|Integrations.-Jenkins]]
 * [[Report Portal|Integrations.-Report-Portal]]
