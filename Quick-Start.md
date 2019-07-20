@@ -42,7 +42,7 @@ export FULLHOST=<hostname of carrier>
 
 docker run -d --rm -v /var/run/docker.sock:/var/run/docker.sock \
 	   -e CPU_CORES=$CPU_CORES -e REDIS_PASSWORD=$REDIS_PASSWORD \
-     -e REDIS_HOST=$FULLHOST getcarrier/interceptor:latest
+       -e REDIS_HOST=$FULLHOST getcarrier/interceptor:latest
 ```
        
 ## Minimal System Requirements
