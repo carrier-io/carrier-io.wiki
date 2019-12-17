@@ -16,6 +16,22 @@ _Executor for distributing jobs. Suppose to be used in CI jobs_
 
 ### Configuration
 Configuration options through environment variables are:
+`galloper_url` - Host where Galloper is installed
+ 
+`GALLOPER_WEB_HOOK` - Web hook to task with post processing lambda
+
+`bucket` - Bucket name to store JMeter/Gatling tests (Optional, used for getting tests from object storage)
+
+`artifact` - Zip file with tests in bucket (Optional)
+
+`loki_host` - Host where Loki is installed (Optional, used to report info about failed requests)
+
+`loki_port` - Port for Loki (default: 3100)
+
+`build_id` - Build ID is used to sort out different test runs. Must be unique. (If not specified, a random unique ID will be generated)
+
+`PREFIX` - Prefix for file (artifact) names that are used in post processing (If not specified, a random unique prefix will be generated)
+
 `REDIS_HOST` - Host where redis is installed 
 
 `REDIS_PORT` - Port for redis (default: 6379)
@@ -83,6 +99,24 @@ docker run -t --rm \
         -r 3 -t free_style -q 1  
        -n supertestjob
 ```
+
+### Post processing:
+
+After the end of the test, each load generator sends artifacts and the necessary information for post-processing to the minio bucket. 
+
+So you need to pass environment variable `galloper_url=http://{{ galloper_url }}` to control tower.
+For post-processing, a bucket is created by the name of the control tower job.
+Also you may specify a prefix to the files to be saved in minio. To do this, pass the variable `PREFIX` to control tower.
+
+Post processing is used for aggregation of test results. The summary result is written in the comparison table and then compared to baseline and thresholds.
+
+To run the post processing, you need to create a task in the Galloper with post processing lambda and pass an environment variable `GALLOPER_WEB_HOOK=http://{{ galloper_url }}/task/{{ web_hook }}` to control tower.
+
+When you create a task, you need to specify a lambda handler in it - lambda_function.lambda_handler.
+
+The Lambda functions for notifications are written in python 3.7, so you need to specify this in the "Runtime" field when creating the task.
+
+You also need to upload a [zip](https://github.com/carrier-io/galloper/tree/master/lambdas/post_processing/package) file with the packed function.
 
 # Interceptor
 
