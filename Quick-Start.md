@@ -14,6 +14,8 @@ Ports required for minimal installation to work:
 
 3100 - Loki port for logs aggregartion
 
+6379 - Redis as Task brocker
+
 4444 - WebDriver port for UI performance
 
 9999 - UI performance control API port (this one will be changed to FaaS in next builds)
