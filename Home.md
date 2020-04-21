@@ -28,3 +28,6 @@
 * [[Jira|Integrations.-Jira]]
 * [[Jenkins|Integrations.-Jenkins]]
 * [[Report Portal|Integrations.-Report-Portal]]
+
+### FAQ
+* [[AWS ALB and ELB configuration|Cloud.-AWS-ALB-and_ELB]]

@@ -1,35 +1,47 @@
+# Carrier | Continuous test execution platform
+
 ## Standalone Deployment on server with Docker Installed
+
+### Prerequisites
+
+Install docker and docker-compose on machine you want carrier to be installed
+
+Ports required for minimal installation to work:
+
+80 - basic port where Galloper will be serving
+
+8086 - InfluxDB port
+
+3100 - Loki port for logs aggregartion
+
+4444 - WebDriver port for UI performance
+
+9999 - UI performance control API port (this one will be changed to FaaS in next builds)
+
+Note: In order to use different port for Traefik statistic interface (:8080) you may want to specify ` -e TRAEFIK_STATS_PORT=<your_port> ` while starting installation container
 
 ### Installing Carrier instance
 
-1. Run the docker command
-   
-   `docker run -it --rm -p 9999:9999 -v //var/run/docker.sock://var/run/docker.sock getcarrier/carrier-io:latest`
+We deprecated an installer container. It will be back in future releases.
 
-2. Open `http://localhost:9999` in your browser
+Currently in order to install carrier you need to copy everything from `carrier-io/dev` directory to the place you are planning to have major components store it's data (some persistent storage)
 
-3. Fill DNS and amount of worker slots you want be available on this server 
+Modify configurations stored in `.env` file. You'd need to modify APP_HOST and CARRIER_PATH to make it work. 
 
-   Mark all images you want to be seeded (Perfmeter, Perfgun, SAST and DAST) 
+`APP_HOST` is URL of your machine including protocol (e.g. http://server)  
 
-   ![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/installation_step_1.png)
+`CARRIER_PATH` is the path on your machine where you saved content of `dev` folder
 
-4. Fill Grafana and Influx data in second screen
+run `docker-compose up -d` within `dev` folder
 
-   _Note: Leave Grafana and Influx URLs blank in case you need it filled_ 
+after some time (required for all objects to boot 1-2 minutes) you can access your deployment through browser
 
-   ![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/installation_step_2.png)
+default login is `user` with password `user`
 
-5. Review comfiguration and proceed with installation
+to configure auth you need to access http://YOUR_IP/auth/admin and use credentials `carrier\carrier`
 
-   ![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/installation_progress.png)
+### CURRENTLY IT IS WORK IN PROGRESS. PLEASE use :sqlite_edition branch for couple of days :D
 
-6. Once installation is done you will see `Installation complete ...` message
-
-Jenkins will is available at `<public_dns>/jenkins` (only in case you choose an option to install it)
-
-Grafana will is available at `<public_dns>/grafana` (only in case you choose an option to install it)  
- 
 
 ## Configuration of interceptor (scale unit)
 
@@ -42,7 +54,7 @@ export FULLHOST=<hostname of carrier>
 
 docker run -d --rm -v /var/run/docker.sock:/var/run/docker.sock \
 	   -e CPU_CORES=$CPU_CORES -e REDIS_PASSWORD=$REDIS_PASSWORD \
-       -e REDIS_HOST=$FULLHOST getcarrier/interceptor:latest
+     -e REDIS_HOST=$FULLHOST getcarrier/interceptor:latest
 ```
        
 ## Minimal System Requirements
