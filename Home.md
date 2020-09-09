@@ -30,4 +30,4 @@
 * [[Report Portal|Integrations.-Report-Portal]]
 
 ### FAQ
-* [[AWS ALB and ELB configuration|Cloud.-AWS-ALB-and_ELB]]
+* [[AWS ALB and ELB configuration|Cloud.-AWS-ALB-and-ELB]]
