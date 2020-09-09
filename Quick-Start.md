@@ -27,11 +27,11 @@ Clone [carrier-io](https://github.com/carrier-io/carrier-io) repository to serve
 2. Create `carrier` folder within `/opt`, i.e. `mkdir /opt/carrier`
 3. Copy content of selected folder to `/opt/carrier`, i.e. `cp -R installation_scripts/ssl/* /opt/carrier/` (Assuming you are within cloned folder)
 4.  edit .env file accoring to your domain/installation:
-   1. You'd need to modify at least `APP_HOST` and `CARRIER_PATH` to make it work.
-      1. `APP_HOST` is URL of your machine including protocol (e.g. http://server)  
-      2. `CARRIER_PATH` is the path on your machine where you saved content of `installation_scripts/` i.e. `/opt/carrier`
-   2. `SSL Only:` you would need to modify `APP_DOMAIN`
-   3. Production deployment requires also change of `POSTGRES_PASSWORD`
+    1. You'd need to modify at least `APP_HOST` and `CARRIER_PATH` to make it work.
+        1. `APP_HOST` is URL of your machine including protocol (e.g. http://server)  
+        2. `CARRIER_PATH` is the path on your machine where you saved content of `installation_scripts/` i.e. `/opt/carrier`
+    2. `SSL Only:` you would need to modify `APP_DOMAIN`
+    3. Production deployment requires also change of `POSTGRES_PASSWORD`
 5. `SSL Only:` edit `/opt/carrier/traefik/traefik.toml` with valid email for letsencrypt
 6. run `docker-compose up -d` within `/opt/carrier` folder
 7. After some time (required for all objects to boot ~5 minutes) you can access your deployment through browser
