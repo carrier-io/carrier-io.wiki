@@ -1,7 +1,3 @@
-# Carrier | Continuous test execution platform
-
-## Installing from sources
-
 ### Prerequisites
 
 Install docker and docker-compose on machine you want carrier to be installed
@@ -19,7 +15,7 @@ Ports required for minimal installation to work:
 4444 - WebDriver port for UI performance
 
 
-### Installation
+## Installation from sources
 
 Clone [carrier-io](https://github.com/carrier-io/carrier-io) repository to server where you plan to install Carrier instance
 
