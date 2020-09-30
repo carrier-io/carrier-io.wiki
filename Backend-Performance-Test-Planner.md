@@ -2,11 +2,11 @@
 
 To set up a performance test navigate to the backend test planner page in the left menu and click Add button.
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/Backend_test_planner.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Backend_test_planner.png)
 
 Fill the necessary fields to set up a test. There are several sections in test planner (see screenshots below).
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/Backend_Test_Planner_form.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Backend_Test_Planner_form.png)
 
 1. Test details. Here you can set test name and test runner (JMeter or Gatling). 
 Also you can specify how many test agents (parallel load generators) you need to run a test.
@@ -34,4 +34,4 @@ After that click save button (it is recommended to save your test configuration 
 You will be redirected to the Backend test planner page. Here you can click Play button to run the test or check 
 a docker command which can run the test remotely
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/Run_Backend_Performance_Test.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Run_Backend_Performance_Test.png)

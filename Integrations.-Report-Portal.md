@@ -6,11 +6,11 @@ Click on RP integration on the config project page.
 You need to set up the necessary fields, such as RP URL, Authentication token, RP project.
 You can click Test button to verify that you have provided a valid information and then click Save button.
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/RP_integration.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/RP_integration.png)
 
 Optional RP configuration will be saved in secrets. There you can modify any parameter (see screenshot below)
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/RP_optional_config.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/RP_optional_config.png)
 
 List of the available parameters:
 
@@ -29,5 +29,5 @@ List of the available parameters:
 
 To enable RP reporting you should check RP checkbox in the test planner
 
-![alt text](https://raw.githubusercontent.com/hunkom/carrier-io/master/images/Enable_RP.png)
+![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Enable_RP.png)
 
