@@ -27,10 +27,12 @@ Clone [carrier-io](https://github.com/carrier-io/carrier-io) repository to serve
         1. `APP_HOST` is URL of your machine including protocol (e.g. http://server)  
         2. `CARRIER_PATH` is the path on your machine where you saved content of `installation_scripts/` i.e. `/opt/carrier`
     2. `SSL Only:` you would need to modify `APP_DOMAIN`
-    3. Production deployment requires also change of `REDIS_PASSWORD`
+    3. Production deployment requires also change of `REDIS_PASSWORD`, `INFLUX_USERNAME` and `INFLUX_PASSWORD`
 5. `SSL Only:` edit `/opt/carrier/traefik/traefik.toml` with valid email for letsencrypt
 6. run `docker-compose up -d` within `/opt/carrier` folder
-7. After some time (required for all objects to boot ~5 minutes) you can access your deployment through browser
+7. After some time (required for all objects to boot ~5 minutes) you need to run bootstrap.sh script to set up some necessary configuration 
+(You need to replace the influx user and influx password with the ones you specified in the .env file).
+8. After that you can access your deployment through browser
 
 default login is `user` with password `user`
 

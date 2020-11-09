@@ -1,7 +1,5 @@
 # Report Portal
 
-Currently we have integration with only Report Portal 4.x versions.
-
 Click on RP integration on the config project page.
 You need to set up the necessary fields, such as RP URL, Authentication token, RP project.
 You can click Test button to verify that you have provided a valid information and then click Save button.
