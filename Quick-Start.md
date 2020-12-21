@@ -57,5 +57,5 @@ docker run -d --rm -v /var/run/docker.sock:/var/run/docker.sock \
 
 Server | CPU | RAM | HDD
 ------- | ---- | ---- | ----
-carrier | 4 | 16Gb | 200Gb
+carrier | 8 | 32Gb | 200Gb
 interceptor | 1 | 3Gb | 20Gb
