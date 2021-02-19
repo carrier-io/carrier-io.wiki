@@ -29,6 +29,13 @@ In order to stop the test you can click Cancel button on the reports page
 
 ![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Backend_test_cancel_button.png)
 
+You can override the default parameters or add new parameters for the test planner using the following construction:
+
+```
+docker run -e galloper_url=${galloper_url} -e project_id=${project_id} -e token=${auth_token} \
+            getcarrier/control_tower:2.0 --test_id=${test_id} -e '{"cmd": "-Jfoo=bar"}'
+```
+
 Also, you can stop the test using Trigger post processor button on the current test report page.
 
 ![alt text](https://raw.githubusercontent.com/carrier-io/carrier-io/master/images/Backend_test_trigger_post_processor.png)
