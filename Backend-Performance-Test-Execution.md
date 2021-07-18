@@ -8,7 +8,7 @@ You can also run the test remotely using the control tower container and docker 
 
 ```
 docker run -e galloper_url=${galloper_url} -e project_id=${project_id} -e token=${auth_token} \
-            getcarrier/control_tower:2.0 --test_id=${test_id}
+            getcarrier/control_tower:2.5 --test_id=${test_id}
 ```
 
 `galloper_url` - your Galloper URL (you can find it in project secrets)
@@ -29,7 +29,7 @@ You can override the default parameters or add new parameters for the test plann
 
 ```
 docker run -e galloper_url=${galloper_url} -e project_id=${project_id} -e token=${auth_token} \
-            getcarrier/control_tower:2.0 --test_id=${test_id} -e '{"cmd": "-Jfoo=bar"}'
+            getcarrier/control_tower:2.5 --test_id=${test_id} -e '{"cmd": "-Jfoo=bar"}'
 ```
 
 In order to stop the test you can click Cancel button on the reports page

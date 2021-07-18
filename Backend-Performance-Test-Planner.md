@@ -28,7 +28,7 @@ Then you need to specify path in docker container where customization will be sa
 For example, `JVM_ARGS=-Xms2g -Xmx4g` and `mounts={"/opt/benchmark/data/": "/home/carrier/"}`.
 
 7. Distribution environment variables. Here you can specify environment variables for Control tower container. 
-For example, REDIS_DB, release_id.
+For example: release_id.
 
 After that click save button (it is recommended to save your test configuration every 2 minutes to avoid session expiration).
 You will be redirected to the Backend test planner page. Here you can click Play button to run the test or check 
